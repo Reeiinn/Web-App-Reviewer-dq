@@ -187,7 +187,7 @@ in. Both write real rows the app reads back through its own rules, into
     pnpm seed:passes <email> [EXAM_TYPE] [--fresh]
 
 The first masters a track's decks so its practice exam unlocks; the second fills
-in the five passing sittings a certificate needs.
+in the three passing sittings a certificate needs.
 
 ## Deployment
 

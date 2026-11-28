@@ -33,12 +33,12 @@ describe("cappedPasses", () => {
   });
 
   it("counts up to the target", () => {
-    expect(passesLabel(3)).toBe("3 / 5");
+    expect(passesLabel(2)).toBe("2 / 3");
   });
 
   it("never reads above the target, however many extra sittings are passed", () => {
     expect(cappedPasses(9)).toBe(PASSES_REQUIRED);
-    expect(passesLabel(9)).toBe("5 / 5");
+    expect(passesLabel(9)).toBe("3 / 3");
   });
 
   it("ignores nonsense counts", () => {

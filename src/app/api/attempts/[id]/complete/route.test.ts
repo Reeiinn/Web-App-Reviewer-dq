@@ -44,18 +44,18 @@ beforeEach(() => {
 });
 
 describe("POST /api/attempts/[id]/complete", () => {
-  it("answers with the scored attempt and the track's passes, no certificate before five", async () => {
+  it("answers with the scored attempt and the track's passes, no certificate before three", async () => {
     const response = await post();
 
     expect(response.status).toBe(200);
     expect(await response.text()).toBe(
-      `{${ATTEMPT_JSON},"passes":2,"passes_required":5,"track_passed":false,"certificate":null}`,
+      `{${ATTEMPT_JSON},"passes":2,"passes_required":3,"track_passed":false,"certificate":null}`,
     );
     expect(issueCertificate).not.toHaveBeenCalled();
   });
 
-  it("issues the certificate on the fifth pass and returns it in certificates' shape", async () => {
-    completeAttempt.mockResolvedValue({ attempt, passes: 5 });
+  it("issues the certificate on the third pass and returns it in certificates' shape", async () => {
+    completeAttempt.mockResolvedValue({ attempt, passes: 3 });
     issueCertificate.mockResolvedValue({
       id: "c1",
       userId: "u1",
@@ -67,20 +67,20 @@ describe("POST /api/attempts/[id]/complete", () => {
     const response = await post();
 
     expect(await response.text()).toBe(
-      `{${ATTEMPT_JSON},"passes":5,"passes_required":5,"track_passed":true,` +
+      `{${ATTEMPT_JSON},"passes":3,"passes_required":3,"track_passed":true,` +
         '"certificate":{"id":"c1","user_id":"u1","exam_type":"VUL",' +
         '"issued_at":"2026-10-14T01:30:00.000Z","certificate_no":"INS-2026-VUL-1A2B3C"}}',
     );
     expect(issueCertificate).toHaveBeenCalledWith("u1", "VUL");
   });
 
-  it("caps passes at five on revision sittings and asks for the certificate again", async () => {
+  it("caps passes at three on revision sittings and asks for the certificate again", async () => {
     completeAttempt.mockResolvedValue({ attempt, passes: 7 });
     issueCertificate.mockResolvedValue(null);
 
     const body = await (await post()).json();
 
-    expect(body.passes).toBe(5);
+    expect(body.passes).toBe(3);
     expect(body.track_passed).toBe(true);
     expect(issueCertificate).toHaveBeenCalledTimes(1);
   });

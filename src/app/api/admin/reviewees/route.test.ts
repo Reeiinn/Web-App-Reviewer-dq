@@ -91,7 +91,7 @@ describe("GET /api/admin/reviewees", () => {
     expect(row.byExam).toHaveLength(4);
     expect(row.memorize).toEqual({ total: 4, mastered: 4, accuracy: 50 });
     expect(row.practiceExam.tracks[0]).toEqual({
-      examType: "VUL", taken: 1, passes: 1, required: 5, passed: false,
+      examType: "VUL", taken: 1, passes: 1, required: 3, passed: false,
     });
   });
 

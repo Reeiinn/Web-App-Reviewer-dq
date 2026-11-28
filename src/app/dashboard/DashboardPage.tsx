@@ -361,7 +361,7 @@ function TrackCard({
             Practice Exam
           </span>
         ) : (
-          // Once the five passes are in, the exam stays open — it is revision
+          // Once the three passes are in, the exam stays open — it is revision
           // from then on, and the label says so rather than sending them back
           // to something they have already cleared. mode=review makes the page
           // match the label: the paper with its answers marked, and a Retake
