@@ -90,7 +90,7 @@ type Reviewee = {
   practice: { mastered: number; total: number };
   practiceExam: {
     taken: number;
-    /** Tracks cleared: five passing sittings each. */
+    /** Tracks cleared: three passing sittings each. */
     passedTracks: number;
     tracks: ExamTrackResult[];
   };

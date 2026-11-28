@@ -4,7 +4,7 @@ import type { ExamType } from "./common";
  * How a reviewee did on the real licensing exam, sat outside this app.
  *
  * Deliberately apart from the practice exam's own pass: that one is earned in
- * here at 75% over five sittings, while this one is recorded by staff after the
+ * here at 75% over three sittings, while this one is recorded by staff after the
  * licensing body reports a result. Neither is allowed to stand in for the other.
  */
 export type LicensingOutcome = "PASSED" | "FAILED";

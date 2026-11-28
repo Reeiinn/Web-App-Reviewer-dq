@@ -60,8 +60,8 @@ describe("GET /api/progress", () => {
         memorize_pct: 67,
         practice_exam_pct: 0,
         overall_pct: 33,
-        exam_passes: 5,
-        passes_required: 5,
+        exam_passes: 3,
+        passes_required: 3,
       },
     ]);
   });

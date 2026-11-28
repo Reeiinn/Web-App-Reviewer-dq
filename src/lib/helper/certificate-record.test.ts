@@ -21,9 +21,7 @@ const cleared = () => [
   sitting(2, 14),
   sitting(3, 16),
   sitting(4, 18),
-  sitting(5, 15),
-  sitting(6, 17),
-  sitting(7, 20),
+  sitting(5, 20),
 ];
 
 describe("trackRecord", () => {
@@ -45,26 +43,26 @@ describe("trackRecord", () => {
 
     expect(record.cleared).toBe(true);
     expect(record.passes).toBe(PASSES_REQUIRED);
-    expect(record.tries).toBe(7);
+    expect(record.tries).toBe(5);
     expect(record.failed).toBe(2);
-    expect(record.clearedAt).toBe(sitting(7, 20).completed_at);
+    expect(record.clearedAt).toBe(sitting(5, 20).completed_at);
   });
 
-  it("leaves revision after the fifth pass out of the tries", () => {
-    const record = trackRecord([...cleared(), sitting(8, 11), sitting(9, 19)]);
+  it("leaves revision after the third pass out of the tries", () => {
+    const record = trackRecord([...cleared(), sitting(6, 11), sitting(7, 19)]);
 
-    expect(record.tries).toBe(7);
+    expect(record.tries).toBe(5);
     expect(record.failed).toBe(2);
-    expect(record.total).toBe(9);
+    expect(record.total).toBe(7);
     expect(record.bestPct).toBe(100);
   });
 
-  it("orders the sittings itself, so the clearing one is the fifth pass", () => {
+  it("orders the sittings itself, so the clearing one is the third pass", () => {
     const record = trackRecord([...cleared()].reverse());
 
-    expect(record.tries).toBe(7);
+    expect(record.tries).toBe(5);
     expect(record.firstAt).toBe(sitting(1, 12).completed_at);
-    expect(record.clearedAt).toBe(sitting(7, 20).completed_at);
+    expect(record.clearedAt).toBe(sitting(5, 20).completed_at);
   });
 
   it("keeps the best score from the tries that counted", () => {

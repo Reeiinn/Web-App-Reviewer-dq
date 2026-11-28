@@ -158,7 +158,7 @@ export function AnalyticsPage() {
               // anything the data said. It now reports whether this learner
               // has actually started the track.
               const started = row.overall_pct > 0;
-              // Studying is progress; five passed practice exams is the proof.
+              // Studying is progress; three passed practice exams is the proof.
               // Only that clears the track, so only that changes the badge.
               const passed = hasPassedTrack(row.exam_passes);
               const accent = trackAccents[type];

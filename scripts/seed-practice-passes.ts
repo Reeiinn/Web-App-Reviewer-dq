@@ -1,5 +1,5 @@
-// Fills in the five passing practice-exam sittings a track needs, so the
-// certificate can be looked at without sitting the exam five times. Local
+// Fills in the three passing practice-exam sittings a track needs, so the
+// certificate can be looked at without sitting the exam three times. Local
 // database only (see scripts/local-prisma.ts).
 //
 // The sittings are written the way the app writes them — a dealt paper, an
@@ -10,7 +10,7 @@
 // Run with: pnpm seed:passes <email> [EXAM_TYPE] [--fresh]
 //   EXAM_TYPE  VUL (default) | TRADITIONAL_LIFE | IIAP_A | IIAP_B
 //   --fresh    clear this track's existing sittings first, instead of
-//              topping the count up to five
+//              topping the count up to three
 import { randomUUID } from "node:crypto";
 import type { Prisma } from "../src/generated/prisma/client";
 import { certificateNumber } from "../src/lib/helper/certificate-number";
@@ -187,7 +187,7 @@ async function main() {
         for (let i = 0; i < needed; i++) {
           const accuracy = SITTING_ACCURACY[(before + i) % SITTING_ACCURACY.length];
           // Newest sitting last, so the history reads as a run of study days
-          // rather than five sittings stacked on one timestamp.
+          // rather than three sittings stacked on one timestamp.
           const sitting = await seedSitting(
             tx,
             user.id,
